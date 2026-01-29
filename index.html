@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proper Use of Digital Content</title>
+    <style>
+        :root {
+            --neon: #00f2ff;
+            --accent: #bc13fe;
+            --glass: rgba(8, 15, 25, 0.95); 
+            --border: rgba(0, 242, 255, 0.4);
+        }
+
+        body {
+            margin: 0; padding: 0;
+            background: url('https://static.vecteezy.com/system/resources/previews/016/308/634/large_2x/abstract-technological-blue-background-a-wave-with-connecting-dots-and-lines-scientific-data-large-digital-background-3d-rendering-free-photo.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #ffffff;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            perspective: 2000px;
+        }
+
+        .hologram-card {
+            width: 94%;
+            max-width: 1100px;
+            height: 85vh;
+            min-height: 580px;
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(15px); 
+            display: flex; 
+            flex-direction: column;
+            position: relative;
+            transition: transform 0.1s ease-out;
+        }
+
+        .progress-track { width: 100%; height: 4px; background: rgba(255,255,255,0.1); }
+        .progress-bar { 
+            width: 20%; 
+            height: 100%; 
+            background: linear-gradient(90deg, var(--accent), var(--neon)); 
+            box-shadow: 0 0 15px var(--neon);
+            transition: width 0.6s ease-in-out;
+        }
+
+        header {
+            padding: 12px; text-align: center;
+            border-bottom: 1px solid var(--border);
+            background: rgba(0,0,0,0.4);
+        }
+
+        header h1 { margin: 0; font-size: 1rem; letter-spacing: 3px; color: var(--neon); text-transform: uppercase; }
+
+        .slider {
+            display: flex; width: 500%; 
+            height: 100%;
+            transition: transform 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .page {
+            width: 20%; 
+            padding: 25px 6% 110px 6%; 
+            box-sizing: border-box; 
+            overflow-y: auto;
+            display: flex; 
+            flex-direction: column;
+        }
+
+        h2 { font-size: 1.5rem; margin-bottom: 12px; color: var(--neon); border-left: 4px solid var(--accent); padding-left: 12px; text-transform: uppercase; }
+        h3 { color: var(--neon); margin: 15px 0 8px 0; font-size: 1.1rem; border-bottom: 1px solid rgba(0, 242, 255, 0.2); display: inline-block; padding-bottom: 2px; }
+        p { line-height: 1.6; color: #cfd8dc; font-size: 0.95rem; margin: 10px 0; }
+        
+        .grid-container { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 20px; 
+            margin-top: 10px; 
+        }
+        
+        @media (max-width: 768px) {
+            .hologram-card { height: 92vh; width: 96%; }
+            .grid-container { grid-template-columns: 1fr; gap: 10px; }
+            h2 { font-size: 1.3rem; }
+            .page { padding: 20px 20px 100px 20px; }
+            .btn-next { width: 100%; text-align: center; }
+        }
+
+        .info-box {
+            background: rgba(0, 242, 255, 0.03);
+            border: 1px solid var(--border);
+            padding: 15px; border-radius: 10px;
+        }
+
+        .warning-box {
+            background: rgba(255, 50, 50, 0.08);
+            border: 1px solid #ff3232;
+            padding: 15px; border-radius: 10px; color: #ffcccc; margin: 12px 0;
+        }
+
+        .btn-container { 
+            margin-top: auto; 
+            padding-bottom: 40px; 
+            width: 100%;
+        }
+
+        .btn-next {
+            background: rgba(0, 242, 255, 0.1);
+            color: var(--neon);
+            border: 1px solid var(--neon);
+            padding: 12px 35px;
+            font-weight: bold; cursor: pointer;
+            border-radius: 4px; float: right;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+        }
+        .btn-next:hover { background: var(--neon); color: #000; box-shadow: 0 0 20px var(--neon); }
+
+        ul { padding-left: 0; margin: 10px 0; list-style: none; }
+        li { margin-bottom: 10px; font-size: 0.9rem; color: #e0f7fa; border-left: 2px solid var(--accent); padding-left: 10px; }
+
+        .page::-webkit-scrollbar { width: 3px; }
+        .page::-webkit-scrollbar-thumb { background: var(--neon); }
+    </style>
+</head>
+<body onmousemove="tiltPanel(event)">
+
+    <div class="hologram-card" id="panel">
+        <div class="progress-track"><div class="progress-bar" id="bar"></div></div>
+        <header><h1>📡 Proper Use of Digital Content</h1></header>
+
+        <div class="slider" id="slider">
+            
+            <div class="page">
+                <h2>🌐 Home</h2>
+                <p>Have you ever shared a photo or video without knowing if it was allowed? This site helps you navigate digital ethics and behave responsibly in the online world.</p>
+                <div class="grid-container">
+                    <div class="info-box">
+                        <h3>Concepts</h3>
+                        <ul>
+                            <li>Respecting Original Creators</li>
+                            <li>Proper Credit & Attribution</li>
+                            <li>Copyright & Fair Use</li>
+                            <li>Responsible Behavior</li>
+                        </ul>
+                    </div>
+                    <div class="info-box">
+                        <h3>Impact</h3>
+                        <p>Understanding these skills promotes fairness, trust, and respect in digital spaces—at home, school, or work.</p>
+                    </div>
+                </div>
+                <div class="btn-container"><button class="btn-next" onclick="goTo(1)">Start Protocol →</button></div>
+            </div>
+
+            <div class="page">
+                <h2>🔍 Ethical Framework</h2>
+                <p>Ethical use is the moral framework guiding how we consume and redistribute digital assets.</p>
+                <div class="info-box">
+                    <h3>The Core Protocol</h3>
+                    <div class="grid-container" style="margin-top:0;">
+                        <ul>
+                            <li><strong>Text:</strong> Citation Integrity</li>
+                            <li><strong>Visual:</strong> Artist Respect</li>
+                        </ul>
+                        <ul>
+                            <li><strong>Media:</strong> Permission-based use</li>
+                            <li><strong>Law:</strong> License Adherence</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="info-box" style="margin-top:10px;">
+                    <h3>Global Goals</h3>
+                    <p>Respecting creator labor, legal literacy, and promoting a healthy creative internet ecosystem.</p>
+                </div>
+                <div class="btn-container"><button class="btn-next" onclick="goTo(2)">Legal Analysis →</button></div>
+            </div>
+
+            <div class="page">
+                <h2>🔐 Legal Concepts</h2>
+                <div class="grid-container">
+                    <div class="info-box">
+                        <h3>Copyright</h3>
+                        <p>Legal protection for original works. Unauthorized use is a breach of digital law.</p>
+                    </div>
+                    <div class="info-box">
+                        <h3>Fair Use</h3>
+                        <p>Limited exception for education or news, requiring strict attribution.</p>
+                    </div>
+                </div>
+                <div class="warning-box">
+                    <strong>🚫 Plagiarism Alert:</strong>
+                    <p>The act of representing another person's ideas, words, or creative work as your own.</p>
+                </div>
+                <div class="btn-container"><button class="btn-next" onclick="goTo(3)">View Practices →</button></div>
+            </div>
+
+            <div class="page">
+                <h2>🛡️ Ethical Citizenship</h2>
+                <div class="grid-container">
+                    <div class="info-box" style="border-color: #4CAF50;">
+                        <h3 style="color: #4CAF50;">✅ Recommended</h3>
+                        <ul>
+                            <li>Cite primary sources</li>
+                            <li>Share original creations</li>
+                            <li>Ask for permission first</li>
+                        </ul>
+                    </div>
+                    <div class="info-box" style="border-color: #ff3232;">
+                        <h3 style="color: #ff3232;">❌ Avoid</h3>
+                        <ul>
+                            <li>Unattributed usage</li>
+                            <li>Software piracy</li>
+                            <li>Spreading fake news</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="info-box" style="margin-top:15px; text-align: center;">
+                    <p><strong>RESPECT • PRIVACY • TRUTH</strong></p>
+                    <p><em>"Online respect is the foundation of digital peace."</em></p>
+                </div>
+                <div class="btn-container"><button class="btn-next" onclick="goTo(4)">Final Summary →</button></div>
+            </div>
+
+            <div class="page">
+                <h2>🏁 System Reflection</h2>
+                <div class="info-box">
+                    <h3>Summary</h3>
+                    <p>Every click and share contributes to global culture. Choosing ethical use protects individual hard work and maintains the integrity of human knowledge.</p>
+                </div>
+                <div class="grid-container">
+                    <div class="info-box">
+                        <h3>Key Takeaways</h3>
+                        <ul>
+                            <li>Safeguards Creativity</li>
+                            <li>Builds Community Trust</li>
+                        </ul>
+                    </div>
+                    <div class="info-box">
+                        <h3>Future Outlook</h3>
+                        <ul>
+                            <li>Encourages Innovation</li>
+                            <li>Protects Knowledge</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="btn-container"><button class="btn-next" onclick="goTo(0)">Reset Home 🏠</button></div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const slider = document.getElementById('slider');
+        const bar = document.getElementById('bar');
+        const panel = document.getElementById('panel');
+
+        function goTo(idx) {
+            slider.style.transform = `translateX(${(idx * -20)}%)`;
+            bar.style.width = `${((idx + 1) * 20)}%`;
+        }
+
+        function tiltPanel(e) {
+            if (window.innerWidth > 768) {
+                let x = (window.innerWidth / 2 - e.pageX) / 80;
+                let y = (window.innerHeight / 2 - e.pageY) / 80;
+                panel.style.transform = `rotateY(${-x}deg) rotateX(${y}deg)`;
+            }
+        }
+    </script>
+</body>
+</html>
